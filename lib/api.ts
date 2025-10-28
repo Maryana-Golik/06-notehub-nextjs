@@ -1,51 +1,48 @@
 import axios from 'axios';
-import type { Note, NewNote } from '../types/note';
+import type { Note, NoteTag } from '@/types/note';
 
-const api = axios.create({ baseURL: 'https://notehub-public.goit.study/api' });
-
-api.interceptors.request.use((config) => {
-  const token = process.env.NEXT_PUBLIC_NOTEHUB_TOKEN as string | undefined;
-  if (token) {
-    config.headers = config.headers ?? {};
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-  return config;
+const axiosInstance = axios.create({
+  baseURL: "https://notehub-public.goit.study/api",
+  headers: {
+    Authorization: `Bearer ${process.env.NEXT_PUBLIC_NOTEHUB_TOKEN}`,
+  },
 });
 
+
+
+export interface FetchNotesParams {
+  page?: number;
+  perPage?: number;
+  search?: string;
+}
 
 export interface FetchNotesResponse {
   notes: Note[];
   totalPages: number;
 }
 
-export interface FetchNotesParams {
-  page?: number;
-  perPage?: number;
-  search?: string;
-  signal?: AbortSignal;
-}
-
-export async function fetchNotes({
-  page = 1,
-  perPage = 12,
-  search = '',
-  signal,
-}: FetchNotesParams): Promise<FetchNotesResponse> {
-  const res = await api.get<FetchNotesResponse>('/notes', {
-    params: { page, perPage, search },
-    signal,
+export const fetchNotes = async (params: FetchNotesParams): Promise<FetchNotesResponse> => {
+  const response = await axiosInstance.get<FetchNotesResponse>(`/notes`, {
+    params,
   });
-  return res.data; 
-}
+  return response.data;
+};
 
-export async function createNote(body: NewNote, signal?: AbortSignal): Promise<Note> {
-  const res = await api.post<Note>('/notes', body, { signal });
+export const createNote = async (note: {
+  title: string;
+  content: string;
+  tag: NoteTag;
+}): Promise<Note> => {
+  const response = await axiosInstance.post<Note>( "/notes",note);
+  return response.data;
+};
+
+export const deleteNote = async (id: string): Promise<Note> => {
+  const response = await axiosInstance.delete<Note>(`/notes/${id}`);
+  return response.data;
+};
+
+export async function getNoteById(id:string) {
+  const res = await axiosInstance.get<Note>(`/notes/${id}`);
   return res.data;
 }
-
-export async function deleteNote(id: string, signal?: AbortSignal): Promise<Note> {
-  const res = await api.delete<Note>(`/notes/${id}`, { signal });
-  return res.data;
-}
-
-
