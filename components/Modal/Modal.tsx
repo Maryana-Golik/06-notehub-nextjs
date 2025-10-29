@@ -4,7 +4,7 @@ import { useEffect, useCallback } from 'react';
 import styles from './Modal.module.css';
 
 type ModalProps = {
-  isOpen: boolean;
+  isOpen?: boolean;
   onClose: () => void;
   title?: string;
   children: React.ReactNode;
@@ -18,6 +18,7 @@ export default function Modal({ isOpen, onClose, title, children }: ModalProps) 
     },
     [onClose]
   );
+
 
   useEffect(() => {
     if (!isOpen) return;
@@ -56,7 +57,7 @@ export default function Modal({ isOpen, onClose, title, children }: ModalProps) 
       <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
         {title && <h3 className={styles.title}>{title}</h3>}
         <button className={styles.close} type="button" aria-label="Close" onClick={onClose}>
-          ×
+          
         </button>
         <div className={styles.content}>{children}</div>
       </div>

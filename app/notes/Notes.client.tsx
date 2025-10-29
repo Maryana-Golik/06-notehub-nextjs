@@ -53,7 +53,9 @@ export default function Notes() {
       </header>
       {data && data.notes.length > 0 && <NoteList notes={data.notes} />}
       {isModalOpen && (
-        <Modal onClose={() => setIsModalOpen(false)}>
+        <Modal 
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}>
           <NoteForm onClose={() => setIsModalOpen(false)} />
         </Modal>
       )}
