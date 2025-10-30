@@ -20,3 +20,22 @@
   position: relative;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
 }
+.overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;  
+  z-index: 2147483647;                   
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;                         
+  align-items: center;
+  justify-content: center;
+}
+
+.modal {
+  position: relative;
+  width: min(90vw, 600px);
+  max-height: 70vh;
+  overflow: auto;
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px 24px;
+}
